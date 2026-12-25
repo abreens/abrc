@@ -315,6 +315,9 @@
                                 <h3 class="h4 text-uppercase m-0">eMail</h3>
                                 <hr class="my-4" />
                                 <div class="small text-black-75">axel at abrconsultancy dot be</div>
+                                <!-- Address is put together by the script at the bottom, to keep it away from spam bots -->
+                                <a class="btn btn-primary mt-4" id="emailButton" data-user="axel"
+                                    data-domain="abrconsultancy.be" hidden>Send eMail</a>
                             </div>
                         </div>
                     </div>
@@ -346,5 +349,13 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
         <!-- Core theme JS-->
         <script src="js/scripts.js"></script>
+        <!-- eMail button in CONTACT section -->
+        <script>
+            (function () {
+                var button = document.getElementById("emailButton");
+                button.href = "mailto:" + button.dataset.user + "@" + button.dataset.domain;
+                button.hidden = false;
+            })();
+        </script>
     </body>
 </html>
